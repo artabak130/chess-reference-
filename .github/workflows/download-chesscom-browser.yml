@@ -1,0 +1,95 @@
+name: Download Chess.com with Chromium
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/download-chesscom-browser.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Playwright and Chromium
+        run: |
+          npm init -y
+          npm install playwright
+          npx playwright install --with-deps chromium
+
+      - name: Open Chess.com in a real browser and save loaded resources
+        run: |
+          mkdir -p chesscom-browser-snapshot
+          cat > snapshot.cjs <<'EOF'
+          const { chromium } = require('playwright');
+          const fs = require('fs');
+          const path = require('path');
+
+          (async () => {
+            const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+            const context = await browser.newContext({
+              userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+              viewport: { width: 1440, height: 1000 },
+              locale: 'en-US',
+              timezoneId: 'Europe/Berlin'
+            });
+            const page = await context.newPage();
+            const root = path.resolve('chesscom-browser-snapshot');
+            const saved = new Set();
+            let totalBytes = 0;
+            const maxTotal = 250 * 1024 * 1024;
+
+            page.on('response', async response => {
+              try {
+                if (!response.ok()) return;
+                const url = new URL(response.url());
+                if (!['http:', 'https:'].includes(url.protocol)) return;
+                const type = (response.headers()['content-type'] || '').toLowerCase();
+                if (!/(text\/html|text\/css|javascript|image\/|font\/|application\/font|application\/json)/.test(type)) return;
+                const body = await response.body();
+                if (!body.length || body.length > 25 * 1024 * 1024 || totalBytes + body.length > maxTotal) return;
+                let rel = path.join(url.hostname, decodeURIComponent(url.pathname).replace(/^\/+/, ''));
+                if (!path.extname(rel)) rel = path.join(rel, 'index');
+                if (url.search) rel += '_' + Buffer.from(url.search).toString('hex').slice(0, 24);
+                const dest = path.join(root, rel);
+                fs.mkdirSync(path.dirname(dest), { recursive: true });
+                fs.writeFileSync(dest, body);
+                saved.add(url.href);
+                totalBytes += body.length;
+              } catch {}
+            });
+
+            const response = await page.goto('https://www.chess.com/', { waitUntil: 'domcontentloaded', timeout: 120000 });
+            await page.waitForTimeout(15000);
+            fs.writeFileSync(path.join(root, 'page.html'), await page.content());
+            await page.screenshot({ path: path.join(root, 'homepage.png'), fullPage: true }).catch(() => {});
+            fs.writeFileSync(path.join(root, 'download-report.txt'),
+              'HTTP status: ' + (response ? response.status() : 'no response') + '\n' +
+              'Page title: ' + await page.title() + '\n' +
+              'Final URL: ' + page.url() + '\n' +
+              'Saved resources: ' + saved.size + '\n' +
+              'Saved bytes: ' + totalBytes + '\n');
+            await browser.close();
+            console.log(fs.readFileSync(path.join(root, 'download-report.txt'), 'utf8'));
+            if (!response || response.status() >= 400) process.exitCode = 1;
+          })().catch(err => { console.error(err); process.exit(1); });
+          EOF
+          node snapshot.cjs
+      - name: Package snapshot
+        if: always()
+        run: zip -qr chesscom-browser-snapshot.zip chesscom-browser-snapshot
+      - name: Upload snapshot artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chesscom-browser-snapshot
+          path: chesscom-browser-snapshot.zip
+          retention-days: 7
