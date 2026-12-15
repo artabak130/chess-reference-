@@ -1,0 +1,40 @@
+name: Download Chess.com reference
+
+on:
+  push:
+    paths:
+      - ".github/workflows/download-chesscom.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Download homepage and required assets with wget
+        run: |
+          mkdir -p chesscom-reference
+          cd chesscom-reference
+          wget \
+            --page-requisites \
+            --convert-links \
+            --adjust-extension \
+            --span-hosts \
+            --no-parent \
+            --timeout=30 \
+            --tries=3 \
+            --waitretry=2 \
+            --user-agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36" \
+            --directory-prefix=. \
+            https://www.chess.com/
+          cd ..
+          zip -qr chesscom-reference.zip chesscom-reference
+      - name: Upload downloaded reference
+        uses: actions/upload-artifact@v4
+        with:
+          name: chesscom-reference
+          path: chesscom-reference.zip
+          retention-days: 7
