@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101820">
+<title>CHESS — играй и развивайся</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#101820;--panel:#19242e;--panel2:#202e39;--line:#2c3b46;--muted:#91a0aa;--text:#f2f5f4;--green:#81b64c;--green2:#a3cf68;--cream:#eeeeda;--sqdark:#779656;--sqlight:#ebecd0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 48% -20%,#263744 0,transparent 55%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}button,select{font:inherit}button{cursor:pointer;border:0}.topbar{height:68px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;padding:0 clamp(16px,4vw,54px);gap:38px;background:#101820d9;position:sticky;top:0;z-index:5;backdrop-filter:blur(16px)}.brand{font-family:'Playfair Display',serif;font-size:27px;font-weight:700;letter-spacing:2px;color:#fff;text-decoration:none}.brand span{color:var(--green2)}nav{display:flex;gap:26px;height:100%;align-items:center}nav a{color:#aab6bd;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.3px}nav a.active,nav a:hover{color:white}.top-right{margin-left:auto;display:flex;align-items:center;gap:10px}.pill{border:1px solid var(--line);border-radius:11px;padding:9px 13px;color:#c5d0d5;background:#1a2630;font-size:12px;font-weight:700}.avatar{width:34px;height:34px;border-radius:50%;background:#324653;display:grid;place-items:center;font-weight:800;color:#d9e8d1}.layout{max-width:1390px;margin:34px auto;padding:0 28px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start}.game-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.eyebrow{font-size:11px;letter-spacing:1.6px;color:var(--green2);font-weight:800;text-transform:uppercase}.game-head h1{font-size:25px;margin:5px 0 0;font-weight:700;letter-spacing:-.7px}.mode{color:#aab6bd;font-size:12px}.board-wrap{max-width:760px;margin:auto}.player{display:flex;align-items:center;gap:11px;padding:9px 2px 12px}.player.bottom{padding:12px 2px 0}.player-avatar{width:36px;height:36px;border-radius:10px;background:#354651;display:grid;place-items:center;font-size:17px}.player-name{font-size:13px;font-weight:800}.player-sub{font-size:11px;color:var(--muted);margin-top:2px}.rating{margin-left:auto;color:#b8c5cb;font-size:11px}.board{width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);border-radius:5px;overflow:hidden;box-shadow:0 18px 55px #0007;border:5px solid #27343c;position:relative;touch-action:manipulation}.square{position:relative;display:grid;place-items:center;min-width:0;min-height:0;user-select:none}.light{background:var(--sqlight)}.dark{background:var(--sqdark)}.square.selected{background:#f6f669!important}.square.last:before{content:"";position:absolute;inset:0;background:#f6f66966}.square.hint:after{content:"";position:absolute;width:25%;height:25%;border-radius:50%;background:#263b32a8}.square.capture:after{content:"";position:absolute;inset:4px;border:5px solid #263b327d;border-radius:50%}.piece{font-family:"DejaVu Sans",serif;font-size:clamp(25px,6.1vw,66px);line-height:1;z-index:1;cursor:grab;filter:drop-shadow(0 2px 1px #0005);transform:translateY(-2%)}.piece.white{color:#fff;text-shadow:0 1px 2px #4d554a,1px 0 #747c70,-1px 0 #747c70}.piece.black{color:#20272a;text-shadow:0 1px 1px #fff5}.coord{position:absolute;font-size:clamp(8px,1.1vw,11px);font-weight:800;z-index:2;opacity:.85}.coord.file{right:4px;bottom:2px}.coord.rank{left:4px;top:2px}.light .coord{color:var(--sqdark)}.dark .coord{color:var(--sqlight)}.board-actions{display:flex;justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap}.action{padding:10px 14px;border:1px solid var(--line);background:#1b2832;color:#d8e0e3;border-radius:10px;font-size:12px;font-weight:700;transition:.18s}.action:hover{background:#293a45;transform:translateY(-1px)}.action.primary{background:var(--green);color:#15200f;border-color:var(--green);font-weight:800}.action.primary:hover{background:var(--green2)}.side{display:flex;flex-direction:column;gap:14px}.card{background:linear-gradient(145deg,#1d2a34,#18232c);border:1px solid #ffffff10;border-radius:16px;padding:18px;box-shadow:0 12px 30px #0002}.card-title{font-size:14px;font-weight:800;margin:0 0 14px}.opponent{display:flex;align-items:center;gap:12px}.bot-face{width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,#354a52,#25363e);display:grid;place-items:center;font-size:24px}.opponent strong{display:block;font-size:13px}.opponent small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.select{width:100%;background:#111c24;color:#e8eeee;border:1px solid #34434c;border-radius:9px;padding:11px;margin-top:14px;outline:none}.stat-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #ffffff0d;font-size:12px}.stat-row:last-child{border:0}.stat-row span{color:var(--muted)}.stat-row strong{font-weight:700}.move-list{max-height:210px;overflow:auto;display:grid;grid-template-columns:34px 1fr 1fr;gap:0 7px;font-size:12px}.move-list div{padding:6px 4px;border-bottom:1px solid #ffffff0c}.move-no{color:#82919a}.move-white,.move-black{font-weight:700}.empty{color:#84939c;font-size:12px;padding:8px 0}.hint-box{border-radius:10px;background:#24372c;padding:12px;font-size:12px;line-height:1.5;color:#dcebd4}.hint-box strong{color:var(--green2)}.status{font-size:12px;color:#d4dfd9;line-height:1.5}.status strong{color:var(--green2)}.footer{max-width:1390px;margin:10px auto 28px;padding:0 28px;color:#64747d;font-size:11px;display:flex;justify-content:space-between}.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#e8f0e2;color:#1b2a1e;border-radius:12px;padding:12px 18px;font-size:13px;font-weight:800;opacity:0;transition:.2s;pointer-events:none;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.layout{grid-template-columns:1fr;max-width:760px;margin:22px auto;padding:0 16px;gap:18px}.side{display:grid;grid-template-columns:1fr 1fr}.side .card:first-child{grid-column:1/-1}.board-wrap{max-width:680px}.footer{padding:0 16px}}@media(max-width:560px){.topbar{height:58px;padding:0 16px;gap:18px}nav{gap:14px}nav a{font-size:11px}.top-right .pill{display:none}.layout{margin:16px auto;padding:0 10px;gap:14px}.game-head{padding:0 4px}.game-head h1{font-size:21px}.mode{font-size:10px}.board{border-width:3px;border-radius:3px}.piece{font-size:clamp(28px,10.4vw,51px)}.player{padding:7px 3px 9px}.side{grid-template-columns:1fr}.side .card:first-child{grid-column:auto}.card{padding:15px}.board-actions{gap:6px;margin-top:12px}.action{padding:9px 11px;font-size:11px}.footer{font-size:10px;gap:12px;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="#">CH<span>E</span>SS</a>
+<nav><a class="active" href="#game">ИГРАТЬ</a><a href="#analysis">АНАЛИЗ</a><a href="#learn">ОБУЧЕНИЕ</a></nav>
+<div class="top-right"><div class="pill">ГОСТЬ</div><div class="avatar">♙</div></div>
+</header>
+<main class="layout" id="game">
+<section>
+<div class="game-head"><div><div class="eyebrow">ОНЛАЙН ШАХМАТЫ</div><h1>Новая партия</h1></div><div class="mode">Классика · 10 мин</div></div>
+<div class="board-wrap">
+<div class="player"><div class="player-avatar">🤖</div><div><div class="player-name" id="topName">Chess Bot</div><div class="player-sub" id="topLevel">Соперник · Средний</div></div><div class="rating">1200</div></div>
+<div class="board" id="board" aria-label="Шахматная доска"></div>
+<div class="player bottom"><div class="player-avatar">♙</div><div><div class="player-name">Вы</div><div class="player-sub">Белые · 1200</div></div><div class="rating" id="turnLabel">Ваш ход</div></div>
+<div class="board-actions">
+<button class="action" id="undo">↶ Отменить</button>
+<button class="action" id="flip">⇅ Перевернуть</button>
+<button class="action" id="hint">✦ Подсказка</button>
+<button class="action primary" id="newGame">Новая партия</button>
+</div>
+</div>
+</section>
+<aside class="side">
+<div class="card">
+<h2 class="card-title">Ваш соперник</h2>
+<div class="opponent"><div class="bot-face">♞</div><div><strong id="botTitle">Тактик</strong><small>Компьютерный соперник</small></div></div>
+<select class="select" id="difficulty"><option value="easy">Новичок · 400</option><option value="medium" selected>Тактик · 1200</option><option value="hard">Мастер · 1800</option></select>
+</div>
+<div class="card" id="analysis">
+<h2 class="card-title">Партия</h2>
+<div class="stat-row"><span>Ход</span><strong id="moveCount">1</strong></div>
+<div class="stat-row"><span>Ваш цвет</span><strong>Белые</strong></div>
+<div class="stat-row"><span>Статус</span><strong id="gameStatus">Игра идёт</strong></div>
+<div class="stat-row"><span>Последний ход</span><strong id="lastMove">—</strong></div>
+</div>
+<div class="card">
+<h2 class="card-title">История ходов</h2>
+<div class="move-list" id="moveList"><div class="empty">Сделайте первый ход</div></div>
+</div>
+<div class="card">
+<h2 class="card-title">Совет тренера</h2>
+<div class="hint-box" id="hintText"><strong>Подсказка:</strong> выберите фигуру, чтобы увидеть доступные ходы. Нажмите «Подсказка», чтобы получить рекомендацию.</div>
+</div>
+</aside>
+</main>
+<footer class="footer"><span>CHESS · Тренируй мышление, ход за ходом.</span><span>Независимый шахматный проект</span></footer>
+<div class="toast" id="toast"></div>
+<script type="module">
+import { Chess } from 'https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js';
+const $=id=>document.getElementById(id);
+let game=new Chess(), selected=null, legal=[], flipped=false, thinking=false, lastFromTo=null;
+const glyph={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
+const values={p:100,n:320,b:330,r:500,q:900,k:20000};
+const files='abcdefgh';
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800)}
+function render(){
+ const board=$('board');board.innerHTML='';const rows=flipped?[7,6,5,4,3,2,1,0]:[0,1,2,3,4,5,6,7];
+ rows.forEach((r,ri)=>{const cols=flipped?[7,6,5,4,3,2,1,0]:[0,1,2,3,4,5,6,7];cols.forEach((c,ci)=>{
+  const sq=files[c]+(8-r),piece=game.get(sq),el=document.createElement('button');el.className='square '+((r+c)%2?'dark':'light');el.dataset.square=sq;el.setAttribute('aria-label',sq);
+  if(selected===sq)el.classList.add('selected');if(lastFromTo&&(lastFromTo.from===sq||lastFromTo.to===sq))el.classList.add('last');
+  const move=legal.find(m=>m.to===sq);if(move)el.classList.add(piece?'capture':'hint');
+  if(piece){const p=document.createElement('span');p.className='piece '+(piece.color==='w'?'white':'black');p.textContent=glyph[piece.color+piece.type];el.append(p)}
+  if(ci===0){const rank=document.createElement('span');rank.className='coord rank';rank.textContent=8-r;el.append(rank)}
+  if(ri===7){const file=document.createElement('span');file.className='coord file';file.textContent=files[c];el.append(file)}
+  el.addEventListener('click',()=>onSquare(sq));board.append(el);
+ })});
+ updatePanel();
+}
+function onSquare(sq){
+ if(thinking||game.isGameOver()||game.turn()!=='w')return;
+ const piece=game.get(sq);
+ if(selected&&legal.some(m=>m.to===sq)){makeMove(selected,sq);return}
+ if(piece&&piece.color==='w'){selected=sq;legal=game.moves({square:sq,verbose:true});render();return}
+ selected=null;legal=[];render();
+}
+function makeMove(from,to){
+ let move;try{move=game.move({from,to,promotion:'q'})}catch(e){return}
+ if(!move)return;lastFromTo={from:move.from,to:move.to};selected=null;legal=[];render();
+ if(game.isGameOver()){finish();return}
+ if(game.turn()==='b'){thinking=true;$('turnLabel').textContent='Думает…';setTimeout(aiMove,180)}
+}
+function scorePosition(){
+ let score=0;const b=game.board();
+ for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=b[r][c];if(!p)continue;let v=values[p.type];const advance=p.color==='w'?6-r:r-1;if(p.type==='p')v+=advance*7;if(p.type==='n'||p.type==='b')v+=(3.5-Math.abs(3.5-c))*3;score+=(p.color==='w'?v:-v)}
+ if(game.isCheckmate())score+=game.turn()==='w'?-100000:100000;
+ return score;
+}
+function minimax(depth,alpha,beta,maximizing){
+ if(depth===0||game.isGameOver())return scorePosition();
+ const moves=game.moves({verbose:true});
+ if(maximizing){let best=-Infinity;for(const m of moves){game.move(m);best=Math.max(best,minimax(depth-1,alpha,beta,false));game.undo();alpha=Math.max(alpha,best);if(beta<=alpha)break}return best}
+ let best=Infinity;for(const m of moves){game.move(m);best=Math.min(best,minimax(depth-1,alpha,beta,true));game.undo();beta=Math.min(beta,best);if(beta<=alpha)break}return best;
+}
+function aiMove(){
+ const level=$('difficulty').value,depth=level==='easy'?1:level==='medium'?2:3;
+ let moves=game.moves({verbose:true});if(!moves.length){thinking=false;finish();return}
+ let chosen;
+ if(level==='easy'&&Math.random()<.42)chosen=moves[Math.floor(Math.random()*moves.length)];
+ else{let best=Infinity,candidates=[];for(const m of moves){game.move(m);const score=minimax(depth-1,-Infinity,Infinity,true);game.undo();if(score<best){best=score;candidates=[m]}else if(score===best)candidates.push(m)}chosen=candidates[Math.floor(Math.random()*candidates.length)]}
+ const move=game.move({from:chosen.from,to:chosen.to,promotion:'q'});lastFromTo={from:move.from,to:move.to};thinking=false;render();if(game.isGameOver())finish();else $('turnLabel').textContent='Ваш ход';
+}
+function updatePanel(){
+ const history=game.history();$('moveCount').textContent=Math.floor(history.length/2)+1;$('lastMove').textContent=history.length?history[history.length-1]:'—';
+ $('gameStatus').textContent=game.isCheck()?'Шах!':game.isGameOver()?'Завершена':'Игра идёт';
+ $('turnLabel').textContent=thinking?'Думает…':game.turn()==='w'?'Ваш ход':'Ход чёрных';
+ const list=$('moveList');if(!history.length){list.innerHTML='<div class="empty">Сделайте первый ход</div>';return}
+ list.innerHTML='';for(let i=0;i<history.length;i+=2){const n=document.createElement('div');n.className='move-no';n.textContent=(i/2+1)+'.';const w=document.createElement('div');w.className='move-white';w.textContent=history[i]||'';const b=document.createElement('div');b.className='move-black';b.textContent=history[i+1]||'';list.append(n,w,b)}
+ list.scrollTop=list.scrollHeight;
+}
+function finish(){thinking=false;let msg=game.isCheckmate()?(game.turn()==='w'?'Мат. Вы проиграли.':'Мат! Вы победили!'):game.isDraw()?'Ничья!':'Партия завершена';$('gameStatus').textContent=game.isCheckmate()?'Мат': 'Ничья';$('hintText').innerHTML='<strong>'+msg+'</strong> Нажмите «Новая партия», чтобы сыграть ещё.';toast(msg)}
+function newGame(){game=new Chess();selected=null;legal=[];thinking=false;lastFromTo=null;$('hintText').innerHTML='<strong>Подсказка:</strong> выберите фигуру, чтобы увидеть доступные ходы. Нажмите «Подсказка», чтобы получить рекомендацию.';$('turnLabel').textContent='Ваш ход';render()}
+$('newGame').addEventListener('click',newGame);
+$('undo').addEventListener('click',()=>{if(thinking)return;if(game.history().length){game.undo();if(game.turn()==='b'&&game.history().length)game.undo();lastFromTo=null;selected=null;legal=[];render()}});
+$('flip').addEventListener('click',()=>{flipped=!flipped;render()});
+$('difficulty').addEventListener('change',()=>{const v=$('difficulty').value;$('botTitle').textContent=v==='easy'?'Ученик':v==='hard'?'Гроссмейстер':'Тактик';$('topLevel').textContent='Соперник · '+(v==='easy'?'Новичок':v==='hard'?'Сложный':'Средний')});
+$('hint').addEventListener('click',()=>{
+ if(game.isGameOver()||game.turn()!=='w'||thinking){toast('Сейчас подсказка недоступна');return}
+ const moves=game.moves({verbose:true});let best=null,bestScore=-Infinity;
+ for(const m of moves){game.move(m);const score=scorePosition();game.undo();if(score>bestScore){bestScore=score;best=m}}
+ if(!best){toast('Нет доступных ходов');return}
+ selected=best.from;legal=game.moves({square:selected,verbose:true});render();
+ $('hintText').innerHTML='<strong>Рекомендация:</strong> попробуйте '+best.from+' → '+best.to+'. Ход подсвечен на доске. Это быстрая оценка позиции, не глубокий движок анализа.';
+});
+render();
+</script>
+</body>
+</html>
